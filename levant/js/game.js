@@ -481,6 +481,19 @@
     R.used = Math.min(cfg.roundSec, (performance.now() - R.t0) / 1000 + R.penalty);
     setTimeout(showResult, 650);
   }
+  // which real printed notes to hand over: biggest first (50 dinar, 25 pound, 10 lira, 5 lira)
+  const NOTE_IMG = { 5: 'assets/lira/note-5.webp', 10: 'assets/lira/note-10.webp', 25: 'assets/lira/note-25.webp', 50: 'assets/lira/note-50.webp' };
+  function renderPay(total) {
+    let left = total; const give = [];
+    [50, 25, 10, 5].forEach((v) => { const k = Math.floor(left / v); if (k) { give.push([v, k]); left -= v * k; } });
+    const nb = $('#noteBig'); nb.classList.toggle('zero', total === 0); nb.classList.toggle('real', total > 0);
+    nb.innerHTML = total > 0
+      ? `<div class="rn-row">${give.map(([v, k]) => `<figure class="rn" style="--c:${CUR[v].c}"><img src="${NOTE_IMG[v]}" alt="${CUR[v].ar} ${v}">${k > 1 ? `<b class="rn-k" dir="ltr">×${k}</b>` : ''}<figcaption>${CUR[v].ar} <b dir="ltr">${v}</b>${k > 1 ? ` <span dir="ltr">×${k}</span>` : ''}</figcaption></figure>`).join('')}</div>
+         <p class="nb-total">المجموع <b>${AR(total)}</b> <small lang="en" dir="ltr">Total ${total} · hand over these notes</small></p>`
+      : `<span class="nb-num">${AR(0)}</span><span class="nb-unit">مصاري الدنيا</span>`;
+    $('#payNotes').innerHTML = '';
+  }
+  window.levantPayPreview = renderPay; // staff/testing preview
   function showResult() {
     const P = cfg.pay, n = R.found.length, perfect = n === 3, C = S.COUNTRIES[R.c];
     const lines = []; let sum = 0;
@@ -494,12 +507,7 @@
 
     $('#resTitle').textContent = perfect ? 'يا سلام عليك!' : n ? 'قرّبت كتير!' : 'ولا يهمّك!';
     $('#resSub').textContent = perfect ? `Ya salaam! Sharp eyes: ${R.used.toFixed(1)} seconds.` : n ? 'So close! Come back for another peek.' : 'No worries. The box will wait for you.';
-    $('#payAr').textContent = AR(total); $('#payEn').textContent = total + ' · BOOTH CASH';
-    // which notes to hand over: biggest first (50 dinar, 25 pound, 10 lira, 5 lira)
-    let left = total; const give = [];
-    [50, 25, 10, 5].forEach((v) => { const k = Math.floor(left / v); if (k) { give.push([v, k]); left -= v * k; } });
-    $('#payNotes').innerHTML = give.length ? `<span class="pn-lbl">سلّموه <small lang="en" dir="ltr">Hand over</small></span>` + give.map(([v, k]) => { const N = CUR[v]; return `<span class="pn" style="--c:${N.c}"><b>${AR(v)}</b><span>${N.ar}</span>${k > 1 ? `<i dir="ltr">×${k}</i>` : ''}</span>`; }).join('') : '';
-    $('#noteBig').classList.toggle('zero', total === 0);
+    renderPay(total);
     $('#payLines').innerHTML = lines.map(([a, e, v], i) => `<li style="animation-delay:${i * .15}s"><span>${a}<small lang="en" dir="ltr">${e}</small></span><span class="v" dir="ltr">+${v}</span></li>`).join('') +
       (R.gh && sum > 0 ? `<li class="x2" style="animation-delay:${lines.length * .15}s"><span>الساعة الذهبية<small lang="en" dir="ltr">Golden hour</small></span><span class="v" dir="ltr">×${P.mult}</span></li>` : '') +
       (!lines.length ? `<li><span>ارجع جرّب كمان مرة<small lang="en" dir="ltr">Try again later</small></span><span class="v">0</span></li>` : '');

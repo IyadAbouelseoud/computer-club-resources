@@ -344,3 +344,18 @@ small{display:block;font-family:var(--en-display);font-style:italic;font-weight:
 @container (max-width:260px){.goal-art{grid-template-columns:repeat(2,minmax(0,1fr))}.ga i{max-width:70px}}
 
 @media (min-aspect-ratio:1/1){.box-wrap:has(.hak) .box-art{padding-right:min(18vw,230px)}.box-wrap:has(.hak) .cta{margin-right:min(18vw,230px)}}
+
+/* real printed booth money (print/booth-money-A4.pdf) */
+.note-big.real{aspect-ratio:auto;max-width:520px;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.note-big.real::before,.note-big.real::after{display:none}
+.rn-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 12px;width:100%}
+.rn{position:relative;margin:0;flex:0 1 calc(50% - 6px);min-width:150px;display:flex;flex-direction:column;align-items:center}
+.rn:only-child{flex-basis:78%;max-width:340px}
+.rn img{width:100%;display:block;border-radius:6px;box-shadow:0 6px 14px rgba(43,37,32,.28)}
+.rn:nth-child(odd) img{transform:rotate(-1.5deg)}.rn:nth-child(even) img{transform:rotate(1.5deg)}
+.rn-k{position:absolute;top:-10px;inset-inline-end:-6px;background:var(--c);color:#fff;font-family:var(--en-display);font-weight:900;font-size:clamp(16px,2.6vmin,26px);border-radius:999px;padding:2px 12px;border:3px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.rn figcaption{margin-top:6px;font-weight:700;color:var(--c);font-size:clamp(13px,1.8vmin,17px);text-align:center}
+.rn figcaption b{font-family:var(--en-display);font-weight:900}
+.nb-total{margin:0;font-weight:700;font-size:clamp(15px,2.2vmin,22px);text-align:center}
+.nb-total b{font-family:var(--ar-display);color:var(--cobalt);font-size:1.3em}
+.nb-total small{display:block;font-size:.7em;opacity:.8;font-family:var(--en-display);font-style:italic}
