@@ -536,6 +536,7 @@
     $('#nameIn').blur(); $('#nameForm').hidden = true; sfx.tap();
   });
   function finishResult() { $('#confetti').innerHTML = ''; R = null; renderBoard(); tickGold(); show('attract'); }
+  $('#nameIn').addEventListener('focus', () => setTimeout(() => $('#nameIn').scrollIntoView({ block: 'center', behavior: 'smooth' }), 300));
   $('#doneBtn').addEventListener('click', () => { const v = $('#nameIn').value.trim(); if (R && R.rec && v) { R.rec.n = v.slice(0, 14); save(); } finishResult(); });
 
   function confetti(gold) {

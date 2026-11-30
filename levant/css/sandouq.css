@@ -365,3 +365,28 @@ small{display:block;font-family:var(--en-display);font-style:italic;font-weight:
   .bub b{font-size:13.5px;line-height:1.35}
   .bub small{display:none}
 }
+
+/* ---------- short / narrow screens: scroll instead of squashing ---------- */
+/* result: always scrollable, centred when it fits (margin-auto keeps the top reachable) */
+.res-wrap{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;justify-content:flex-start}
+.res-wrap>:first-child{margin-top:auto}
+.res-wrap>:last-child{margin-bottom:auto;flex:none}
+@media (max-aspect-ratio:1/1){
+  .attract-grid{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;grid-template-rows:auto auto auto}
+  .box-wrap{min-height:min(440px,56vh)}
+  .res-wrap{padding-bottom:calc(var(--gap) + 24px)}
+}
+.res-wrap>*{flex-shrink:0}
+@media (max-aspect-ratio:1/1){
+  .attract-grid>*{min-height:auto}
+  .attract-grid .side{min-height:auto;overflow:visible;flex:none}
+}
+@media (max-aspect-ratio:1/1){
+  .attract-grid .box-wrap{min-height:auto}
+  .attract-grid .box-art{flex:none;height:min(38vh,380px)}
+  .attract-grid .hak{height:min(36vh,360px);bottom:clamp(54px,9vh,90px)}
+}
+@media (max-width:560px) and (max-aspect-ratio:1/1){
+  .attract-grid .bub{bottom:auto;top:-4%;right:52%}
+  .attract-grid .bub::after{right:-2px;top:62%;transform:rotate(-45deg) skew(10deg,10deg)}
+}
