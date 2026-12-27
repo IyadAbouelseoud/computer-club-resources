@@ -83,6 +83,30 @@ button.ghost{font:400 18px "Special Elite";background:transparent;color:#b9ab90;
 .shake{animation:shake .45s}
 @keyframes shake{20%{transform:translateX(-18px) rotate(-2deg)}40%{transform:translateX(16px) rotate(2deg)}60%{transform:translateX(-10px)}80%{transform:translateX(6px)}}
 .door.opening{transform:perspective(1200px) rotateY(-75deg) translateX(-30%)}
+/* play at home (?home): the eight posters open on screen instead of hanging in the theatre */
+.evid{display:none;margin-top:18px}.home .evid{display:block}.home .prizes,.home .gear,.home #win .prize{display:none}
+.evid p{margin:0 0 10px;font-size:16px;line-height:1.7;direction:rtl;text-align:right;font-weight:600}
+.evid div{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.evid button{font:400 26px "Special Elite";padding:12px 0 8px;border:3px solid var(--ink);border-radius:10px;background:var(--pap);color:var(--ink);cursor:pointer}
+.evid button.seen{background:var(--ink);color:var(--gold)}
+#poster{padding:0;background:#0b0a09}#poster iframe{border:0;width:100%;height:100%}
+#poster button{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font:700 18px "IBM Plex Sans Arabic";background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:14px 26px;box-shadow:0 8px 24px #000;cursor:pointer}
+html:has(.home){height:auto;overflow:hidden auto}.home{height:auto;min-height:100%;overflow:visible}
+/* phones */
+@media(max-width:900px){
+  html{height:auto;overflow:hidden auto}body{height:auto;min-height:100dvh;overflow:visible}
+  .wrap{overflow:visible;gap:44px;padding:44px 18px 26px}
+  .file{padding:26px 20px 22px;transform:rotate(-.6deg)}.file:before{left:26px;width:130px}
+  .cf{font-size:11px;letter-spacing:.06em;gap:10px;white-space:nowrap}
+  .file h1{font-size:clamp(36px,11.4vw,60px)}.file .am{font-size:32px}
+  .stamp{top:auto;right:16px;font-size:15px;border-width:3px;padding:3px 9px;top:calc(48px + clamp(36px,11.4vw,60px))}
+  .brief{font-size:15.5px}.brief-ar{font-size:15.5px}.pz b{font-size:16px}.pz small{letter-spacing:.04em;font-size:11px}
+  input.name{font-size:20px}
+  .door{width:min(560px,86vw)}.dial{width:84px;height:84px}
+  .hint{line-height:1.6}.gear{position:static;display:block;margin:0 auto 18px}
+  .home .gear{display:none}
+  .dstamp,.wstamp{border-width:6px;padding:6px 16px;font-size:clamp(34px,11.5vw,70px)}.dq,.dqa{font-size:22px}.cool{font-size:16px}
+}
 </style></head><body>
 <div id="spot"></div><div id="rain"></div>
 <div class="wrap">
@@ -96,6 +120,7 @@ button.ghost{font:400 18px "Special Elite";background:transparent;color:#b9ab90;
     <label class="n" for="name">DETECTIVE NAME · اسم المحقق</label>
     <input class="name" id="name" maxlength="20" autocomplete="off" spellcheck="false" placeholder="your name">
     <div class="prizes"><div class="pz first" id="pzFirst"><small>FIRST TO OPEN IT · أول من يفتحها</small><b>Headphones · سماعة رأس</b></div><div class="pz"><small>EVERY SOLVER AFTER · من يحلها بعده</small><b>Keychain · ميدالية مفاتيح</b></div></div>
+    <div class="evid"><p>افتح الأدلة الثمانية هنا. اقرأ كل كود، واحكم عليه بـ 1 أو 0، ثم أدخل أحكامك في الخزنة بالترتيب.</p><div id="evid"></div></div>
   </section>
   <section class="vault">
     <div class="door" id="door">
@@ -123,6 +148,8 @@ button.ghost{font:400 18px "Special Elite";background:transparent;color:#b9ab90;
   <div class="wq" id="wq"></div><div class="wqa" id="wqa"></div>
   <div class="row" style="margin-top:26px"><button class="open" id="next">NEXT DETECTIVE</button></div>
 </div></div>
+
+<div class="ov" id="poster"><iframe title="evidence"></iframe><button type="button">العودة إلى الخزنة</button></div>
 
 <div class="ov" id="staff"><div class="panel">
   <h3>STAFF DESK</h3>
@@ -211,7 +238,14 @@ $('#resetShift').onclick=()=>{ if(confirm('Clear all solvers for the '+shift+' s
 // spotlight follows the mouse
 addEventListener('pointermove',e=>$('#spot').style.setProperty('--sx',(e.clientX/innerWidth*100)+'%'));
 let AC; function beep(f,d=.1,type='square',g=.05){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),v=AC.createGain(); o.type=type;o.frequency.value=f; v.gain.setValueAtTime(g,AC.currentTime); v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.connect(v);v.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){} }
-render(); $('#name').focus();
+if(new URLSearchParams(location.search).has('home')){
+  document.body.classList.add('home');
+  ['k7q2','m3x9','r8d4','t1w6','z5n0','b9h3','f2v7','p6j1'].forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','evidence '+(i+1));
+    b.onclick=()=>{$('#poster iframe').src='../'+d+'/';$('#poster').classList.add('on');b.classList.add('seen')};$('#evid').appendChild(b)});
+  $('#poster iframe').onload=e=>{try{e.target.contentDocument.body.style.paddingBottom='96px'}catch(_){}};
+  $('#poster button').onclick=()=>{$('#poster').classList.remove('on');$('#poster iframe').src='about:blank'};
+}
+render(); if(matchMedia('(pointer:fine)').matches) $('#name').focus();
 })();
 </script>
 </body></html>
