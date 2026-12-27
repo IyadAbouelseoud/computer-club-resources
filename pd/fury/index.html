@@ -54,7 +54,7 @@ button.go:disabled{opacity:.4;cursor:not-allowed}
 .text .cur{border-left:4px solid var(--y);margin-left:-2px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{border-color:transparent}}
 .r3note{margin-top:14px;font:700 18px "JetBrains Mono";color:var(--r)}
-#cap{position:absolute;opacity:0;left:-9999px}
+#cap{position:fixed;left:0;top:30%;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
 /* results */
 .res{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
 .big{font:400 clamp(110px,14vw,200px)/.85 "Anton";color:var(--y);transform:skewX(-10deg)}
@@ -78,6 +78,37 @@ button.go:disabled{opacity:.4;cursor:not-allowed}
 .panel .btns button{padding:10px 16px;border-radius:10px;border:0;font:700 14px "Chakra Petch";cursor:pointer}
 .ok{background:var(--y);color:#000}.danger{background:#2a0a0a;color:var(--r);border:1px solid var(--r)!important}.plain{background:#222;color:#fff}
 a{color:var(--y)}
+/* phones */
+.touch{display:none}
+@media (pointer:coarse){.touch{display:block}.kbd{display:none}}
+@media (max-width:760px){
+  html{height:auto;overflow:hidden auto}
+  body{overflow:visible;display:flex;flex-direction:column;min-height:100dvh;height:auto}
+  header{padding:10px 16px;gap:8px}.logo{font-size:21px;white-space:nowrap}header>.pill{display:none}
+  header #netPill{display:flex;align-items:center;font-size:9.5px;letter-spacing:.04em;padding:5px 8px;min-width:0}#netTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
+  .gear{flex:none;width:36px;height:36px}
+  main{flex:1;height:auto;padding:18px 16px 22px;grid-template-columns:minmax(0,1fr);align-items:start}
+  #sName.on,#sCd.on,#sRes.on{align-self:center}
+  .scr{width:100%}
+  h1{font-size:clamp(40px,13.2vw,64px);line-height:.98;padding-left:8px}
+  .sub{font-size:21px;line-height:1.5;margin-top:10px}
+  .rounds{grid-template-columns:1fr;gap:9px;margin:16px 0}
+  .rd{transform:none;padding:10px 14px;display:grid;grid-template-columns:46px 1fr;column-gap:10px;align-items:center}.rd b{font-size:28px;grid-row:1/3}.rd div{font-size:14.5px;margin:0}.rd .ar{font-size:14px;text-align:left}
+  .row{gap:12px}input.name{width:100%;font-size:19px;padding:13px 16px}button.go{font-size:24px;padding:13px 26px;transform:none;width:100%}
+  .hint{font-size:12px;line-height:1.6}
+  .lights{gap:18px}.lights i{width:76px;height:76px}#cdText{font-size:clamp(56px,19vw,90px)}
+  body.play header{display:none}
+  .top{flex-direction:column;align-items:stretch;gap:12px}.rtag{font-size:32px;padding-left:4px}.rtag small{font-size:12.5px;margin-top:4px}
+  .stats{justify-content:space-between}.st{text-align:left}.st b{font-size:38px}.st span{font-size:10.5px;letter-spacing:.1em}
+  .bar{height:8px;margin:12px 0}.text{font-size:20px;line-height:1.55;padding:14px 16px;min-height:0;border-radius:12px}
+  .r3note{font-size:14px;line-height:1.7}
+  .res{grid-template-columns:minmax(0,1fr);gap:18px}#resName{font-size:15px!important}.big{font-size:104px;padding-left:6px}.rank{font-size:30px}.rec{font-size:24px;margin-top:8px}
+  .rl{font-size:15px;padding:11px 14px;gap:10px}
+  .panel{padding:18px;max-height:92dvh;overflow:auto}
+}
+.touch.tapkb{margin-top:12px;width:100%;background:none;border:2px dashed #3a3a3a;border-radius:12px;color:var(--y);font:700 15px "Cairo","IBM Plex Sans Arabic",sans-serif;padding:11px}
+body.kb .tapkb{display:none}
+#balloon{background:#2a0a0a;border:1px solid var(--r);color:#fff;border-radius:12px;padding:12px 14px;font:700 14px "Cairo",sans-serif;width:100%;margin-top:4px}
 </style></head><body>
 <div id="speed"></div>
 <header>
@@ -114,8 +145,8 @@ a{color:var(--y)}
     </div>
     <div class="bar"><b id="prog"></b></div>
     <div class="text" id="txt"></div>
-    <div class="r3note" id="r3note" style="display:none">BALLOON DROPPED? STAFF PRESS ESC · سقط البالون؟ المنظّم يضغط ESC</div>
-    <input id="cap" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="touch tapkb" type="button">اضغط هنا لفتح لوحة المفاتيح</button>
+    <div class="r3note" id="r3note" style="display:none"><span class="kbd">BALLOON DROPPED? STAFF PRESS ESC · سقط البالون؟ المنظّم يضغط ESC</span><button class="touch" id="balloon" type="button">سقط البالون؟ اضغط هنا · BALLOON DROPPED</button></div>
   </section>
   <!-- results -->
   <section class="scr" id="sRes">
@@ -126,6 +157,7 @@ a{color:var(--y)}
     <div class="row" style="margin-top:30px"><button class="go" id="next">NEXT CONTESTANT ▶</button><span class="hint">Enter = next · النتيجة ظهرت على الشاشة الكبيرة</span></div>
   </section>
 </main>
+<input id="cap" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="typing">
 <div class="ov" id="ovSet"><div class="panel">
   <h3>STAFF SETTINGS</h3>
   <label>SHIFT · الفترة</label>
@@ -161,7 +193,7 @@ let name = '', round = 0, target = '', typed = '', t0 = 0, keys = 0, good = 0, t
 // speed lines
 const sp = $('#speed'); for (let i = 0; i < 18; i++) { const e = document.createElement('i'); e.style.top = (Math.random()*100)+'vh'; e.style.width = (120+Math.random()*380)+'px'; e.style.animationDuration = (0.6+Math.random()*1.4)+'s'; e.style.animationDelay = (-Math.random()*2)+'s'; if (i%5==0) e.style.background='linear-gradient(90deg,transparent,#ff2a2a)'; sp.appendChild(e); }
 
-function show(id){ document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
+function show(id){ document.body.classList.toggle('play', id==='sType'||id==='sCd'); scrollTo(0,0); document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
 function pills(){ const p=$('#shiftPill'); p.className='pill '+set.shift; p.textContent = set.shift==='girls'?'GIRLS · الطالبات':'BOYS · الطلاب';
   set = Fury.settings(); const st = Fury.status(); const on = set.room!=='local'; $('#netDot').className='dot '+(on?st:''); const pend=Fury.pending(); $('#netTxt').textContent = on ? ('LIVE TO PROJECTOR · '+st.toUpperCase()+(pend?' · '+pend+' WAITING':'')) : 'SAME LAPTOP ONLY'; }
 Fury.on(m => { if (m.t==='status') pills(); }); setInterval(pills, 4000);
@@ -174,7 +206,7 @@ $('#next').onclick = reset;
 document.addEventListener('keydown', e => { if ($('#sRes').classList.contains('on') && e.key==='Enter') reset(); });
 
 function reset(){ show('sName'); $('#name').value=''; $('#start').disabled=true; setTimeout(()=>$('#name').focus(),50); Fury.send({t:'live',state:'idle',shift:set.shift}); }
-function begin(){ name = $('#name').value.trim().slice(0,18); results=[]; round=0; nextRound(); }
+function begin(){ name = $('#name').value.trim().slice(0,18); results=[]; round=0; cap.value=''; cap.focus({preventScroll:true}); nextRound(); }
 function nextRound(){ round++; if (round>3) return finish();
   show('sCd'); const L=$('#lights'); L.className='lights'; [...L.children].forEach(i=>i.className='');
   $('#cdText').textContent = 'ROUND '+round; let k=0;
@@ -187,7 +219,7 @@ function startRound(){
   $('#rTag').firstChild.textContent='ROUND '+round; $('#rSub').textContent=SUB[round];
   $('#r3note').style.display = round===3?'block':'none';
   $('#time').textContent=LIMIT; $('#wpm').textContent='0'; $('#acc').textContent='100';
-  show('sType'); render(); const c=$('#cap'); c.value=''; c.focus();
+  show('sType'); render(); cap.value=''; capPrev=''; cap.focus({preventScroll:true});
   clearInterval(timer); timer=setInterval(tick,100);
 }
 function netWpm(){ const el = t0? (performance.now()-t0)/60000 : 0; if(!el) return 0; let c=0; for(let i=0;i<typed.length;i++) if(typed[i]===target[i]) c++; return Math.max(0,Math.round(c/5/el)); }
@@ -200,21 +232,37 @@ function render(){ let h=''; for(let i=0;i<target.length;i++){ const ch=target[i
   if (typed.length>=target.length) h+='<span class="cur"> </span>';
   $('#txt').innerHTML=h; $('#prog').style.width=(typed.length/target.length*100)+'%'; }
 // typing capture (keydown so we control everything; no paste)
+const cap=$('#cap'); let capPrev='';
+function typeChar(ch){
+  if (!running) return;
+  if (!t0) t0=performance.now();
+  if (typed.length>=target.length) return;
+  keys++; if (ch===target[typed.length]) good++; else beep(160,.05,'sawtooth',.03);
+  typed+=ch; render();
+  if (typed.length>=target.length) endRound();
+}
+function typeBack(){ if(running){ typed=typed.slice(0,-1); render(); } }
+// phone keyboards send no usable keydown, so read what actually changed in the hidden field
+cap.addEventListener('input',()=>{ const v=cap.value.replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\u00a0/g,' ');
+  if(!running){ capPrev=v; return; }
+  let i=0; while(i<v.length&&i<capPrev.length&&v[i]===capPrev[i]) i++;
+  for(let k=capPrev.length;k>i;k--) typeBack();
+  for(const ch of v.slice(i)) typeChar(ch);
+  capPrev=v; });
+cap.addEventListener('focus',()=>document.body.classList.add('kb')); cap.addEventListener('blur',()=>document.body.classList.remove('kb'));
+$('#balloon').onclick=e=>{ e.stopPropagation(); if(running&&round===3) endRound(true); };
 document.addEventListener('keydown', e => {
   if (!running) return;
   if (e.key==='Escape' && round===3){ e.preventDefault(); return endRound(true); }
   if (e.ctrlKey||e.metaKey||e.altKey) { if (e.key.toLowerCase()==='v') e.preventDefault(); return; }
-  if (e.key==='Backspace'){ e.preventDefault(); typed=typed.slice(0,-1); render(); return; }
+  if (e.isComposing||e.keyCode===229) return; // phone keyboard: handled by the input event
+  if (e.key==='Backspace'){ e.preventDefault(); typeBack(); return; }
   if (e.key.length!==1) return;
   e.preventDefault(); if (e.repeat) return;
-  if (!t0) t0=performance.now();
-  if (typed.length>=target.length) return;
-  keys++; if (e.key===target[typed.length]) good++; else beep(160,.05,'sawtooth',.03);
-  typed+=e.key; render();
-  if (typed.length>=target.length) endRound();
+  typeChar(e.key);
 });
 document.addEventListener('paste', e => e.preventDefault());
-document.addEventListener('click', () => { if(running) $('#cap').focus(); });
+document.addEventListener('click', () => { if(running) cap.focus({preventScroll:true}); });
 function endRound(dropped){
   if(!running) return; running=false; clearInterval(timer);
   if(!t0) t0=performance.now()-LIMIT*1000;
