@@ -3,7 +3,7 @@ body{font-size:17px;line-height:1.65}
 #desk{position:fixed;inset:0;background:#0B3B30 url(desk.webp) center/cover no-repeat;z-index:-1}
 .k-top,.k-task{z-index:20;position:relative}.k-task.ok .btn{background:#FFC62E;color:#3A1C0C}
 .k-stage{display:grid;justify-items:center;align-items:start;padding:8px 14px 14px;overflow:auto}
-.file{width:min(720px,54vw);max-height:100%;overflow:auto;background:#F3DDA8;color:#3A1C0C;border-radius:3px 3px 6px 6px;box-shadow:0 14px 30px #0007;padding:16px 22px 22px;display:grid;gap:13px;align-content:start;position:relative;animation:dp .35s cubic-bezier(.2,1.2,.4,1)}@keyframes dp{from{transform:translateY(-26px) rotate(-1.5deg)}}
+.file{width:min(720px,54vw);max-height:100%;overflow:auto;background:#F3DDA8;color:#3A1C0C;border-radius:3px 3px 6px 6px;box-shadow:0 14px 30px #0007;padding:16px 22px 22px;display:grid;gap:13px;align-content:start;position:relative;animation:dp .35s cubic-bezier(.2,.8,.3,1)}@keyframes dp{from{transform:translateY(-26px) rotate(-1.5deg)}}
 .file h2{font:700 24px/1.5 PX}.file h3{font:700 18px/1.6 PX}.file>*{min-width:0}
 .st{border:3px solid #C8321F;color:#B22612;border-radius:6px;font:700 19px/1.7 PX;padding:0 14px;justify-self:end;transform:rotate(-7deg);margin:-46px 0 4px;animation:stp .25s}@keyframes stp{from{transform:rotate(-7deg) scale(2.2);opacity:0}}
 .why{background:#FFF8E6;border-radius:3px;padding:9px 14px;font-weight:500}.why.ok{background:#0F4A3C;color:#fff}.why.no{background:#8E2212;color:#fff}
