@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0A1A4F">
+<title>محاكاة ورش ربيع 2027</title>
+<link rel="icon" href="kit/icon.svg"><link rel="stylesheet" href="kit/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0A1A4F;color:#fff;font:17px/1.6 PX,sans-serif;padding:clamp(18px,4vw,48px) clamp(12px,3vw,40px) 40px}
+header{max-width:1240px;margin:0 auto clamp(18px,3vw,34px)}h1{font:900 clamp(38px,7vw,76px)/1.15 Zain}header p{max-width:60ch;font-size:clamp(17px,2vw,20px);color:#DCE7FF}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+a.c{position:relative;display:block;height:clamp(300px,30vw,370px);border-radius:14px;overflow:hidden;background:var(--b);color:var(--f);text-decoration:none;padding:16px 18px}
+a.c b{display:block;font:900 27px/1.2 Zain}a.c span{display:block;font-weight:600;font-size:16px}a.c small{position:absolute;z-index:2;inset:auto 12px 12px auto;background:#0A1A4F;color:#fff;border-radius:8px;font-size:15px;padding:2px 11px;font-weight:600}
+a.c .z{position:absolute;inset:118px 0 auto;width:min(270px,96%);margin:auto;transition:transform .25s cubic-bezier(.2,.8,.3,1)}a.c:hover .z,a.c:focus-visible .z{transform:translateY(-14px)}a.c:focus-visible,footer a:focus-visible{outline:4px solid #FFC62E;outline-offset:3px}
+footer{max-width:1240px;margin:26px auto 0;color:#DCE7FF;font-size:16px}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{grid-template-columns:1fr;gap:9px}a.c{height:128px;padding:13px 16px;padding-left:142px}a.c .z{inset:-6px auto auto 4px;width:136px}a.c b{font-size:24px}a.c small{inset:auto 16px 11px auto;font-size:14px}}
+@media(prefers-reduced-motion:reduce){a.c .z{transition:none}}
+</style></head>
+<body><header><h1>زوط يتصل. أي مكالمة ترد عليها؟</h1><p>ثماني تجارب لورش ربيع 2027. تفتح من الجوال أو اللابتوب، بلا تثبيت ولا حساب، ويُحفظ تقدمك على جهازك.</p></header><main></main><footer>نادي الحاسب، الجامعة العربية المفتوحة بجدة</footer>
+<script src="kit/chars.js"></script><script>
+const C=[['linux','لينكس','زوط خرج من الجهاز','#C4DE3A','#0A1A4F','none'],['social','الهندسة الاجتماعية','كيف خدع الحارس؟','#D7263D','#fff','cap'],['soc','مركز العمليات الأمنية','المناوبة الليلية','#8FCBF7','#0A1A4F','head'],['dfir','التحقيق الجنائي الرقمي','مو أنا!','#12604C','#fff','det'],['pm','إدارة المشاريع','زوط عضو في مجموعتك','#FF7A33','#0A1A4F','tie'],['fawazir','فوازير الكهف','ثماني سهرات في رمضان','#5B3FC4','#fff','none'],['iot','إنترنت الأشياء','أنقذ بيت زوط','#1F56D8','#fff','melt'],['sap','ساب','متجر زوط للستيكرات','#FFC62E','#0A1A4F','apron']];
+document.querySelector('main').innerHTML=C.map(([id,t,s,b,f,c])=>{let n='';try{const d=JSON.parse(localStorage.getItem('zoot27.'+id));const k=d&&d.done?d.done.length:0;if(k)n=`<small>${k>=6?'أكملتها':`وصلت ${k} من 6`}</small>`}catch{}return `<a class="c" href="${id}/" style="--b:${b};--f:${f}"><b>${t}</b><span>${s}</span><div class="z" aria-hidden="true">${zoot(c==='none'?{}:{cos:c})}</div>${n}</a>`}).join('');
+</script></body></html>
