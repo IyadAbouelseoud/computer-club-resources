@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>قلم الآلة، لوحة التشغيل</title>
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="control.css">
+</head>
+<body>
+<div id="twin" hidden><p>لوحة التشغيل مفتوحة في نافذة أخرى على هذا الجهاز. ارجع إليها، أو أغلقها ثم حدّث هذه الصفحة.</p></div>
+<header>
+  <b id="l1"><i class="dot"></i><span></span></b><b id="l2"><i class="dot"></i><span></span></b>
+  <b>في القاعة: <span id="ppl">0</span></b><b>الغرفة: <span id="room"></span></b>
+  <button class="b" id="open">افتح الشاشة الكبيرة</button><button class="b" id="copy">انسخ رابط الجوال</button>
+</header>
+<p id="local" hidden>أنت تعمل من هذا الجهاز فقط، فلن تصل الجوالات إلى الرابط. استعمل النسخة المنشورة.</p>
+<main>
+  <nav id="flow" aria-label="خطوات الأمسية"></nav>
+  <section id="mid">
+    <div class="top"><h1 id="now"></h1><strong id="left"></strong></div>
+    <p id="say"></p>
+    <div class="go"><button id="next"><small>التالي</small><span></span></button><button class="b" id="back">رجوع</button></div>
+    <p id="why" role="status"></p>
+    <div class="row"><p id="ans" hidden>أجابوا: <b></b></p><div id="time" hidden><button class="b" id="t1"></button><button class="b" id="t0">أنهِ الوقت</button></div></div>
+    <div id="work"></div>
+  </section>
+  <aside>
+    <details><summary>القصتان</summary><p>كلمة القاعة: <b id="word"></b></p><button class="b" id="prompt">انسخ الطلب للآلة</button>
+      <label class="f">قصة الكاتب <span id="wc-h"></span><textarea id="st-h" rows="5"></textarea></label><label class="f">قصة الآلة <span id="wc-m"></span><textarea id="st-m" rows="5"></textarea></label></details>
+    <details><summary>الدخيل</summary><div id="spy"></div></details>
+    <details><summary>النصوص</summary><p>تُحفظ على هذا الجهاز فقط، ولا تُنشر. التعديل من خطوة الدخول.</p><button class="b" id="edit">عدّل النصوص</button><button class="b" id="ex">حمّل نسخة</button><label class="b up">افتح نسخة<input type="file" id="im" accept=".json"></label><button class="b" id="demo">ارجع للمحتوى التجريبي</button></details>
+    <details><summary>البروفة والإعدادات</summary><button class="b" id="bots"></button><label><input type="checkbox" id="mute"> بلا صوت</label><label><input type="checkbox" id="cameo"> لمسات نادي الحاسب</label><button class="b" id="reset">أمسية جديدة</button><button class="b" id="newroom">غرفة جديدة برمز جديد</button></details>
+  </aside>
+</main>
+<dialog id="ed"><header><h2>نصوص الأمسية</h2><button class="b" id="shut">أغلق بلا حفظ</button><button class="b hot" id="save">احفظ</button></header><div id="edb"></div></dialog>
+<script src="js/content.js"></script><script src="js/core.js"></script><script src="js/net.js"></script><script src="js/control.js"></script>
+</body>
+</html>
