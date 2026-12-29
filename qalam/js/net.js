@@ -12,7 +12,7 @@
   // ---------- a very small MQTT 3.1.1 client: connect, subscribe, publish at QoS 0 ----------
   function mqtt(url, h) {
     const id = 'q' + Math.random().toString(36).slice(2, 12);
-    let ws, buf = new Uint8Array(0), up = false, dead = false, ping, wait = 800, last = 0, guard;
+    let ws, buf = new Uint8Array(0), up = false, dead = false, ping, wait = 800, last = 0, guard, again;
     const str = (s) => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
     const pack = (type, body) => {
       const n = body.length, L = []; let x = n;
@@ -31,7 +31,7 @@
       ws.onclose = () => { clearInterval(ping); if (up) { up = false; h.state(false); } retry(); };
       ws.onerror = () => { };
     }
-    function retry() { if (dead) return; setTimeout(open, wait + Math.random() * 400); wait = Math.min(wait * 1.7, 9000); }
+    function retry() { if (dead) return; clearTimeout(again); again = setTimeout(open, wait + Math.random() * 400); wait = Math.min(wait * 1.7, 9000); }
     function read() {
       for (;;) {
         if (buf.length < 2) return;
@@ -44,7 +44,7 @@
           up = true; wait = 800; clearTimeout(guard);
           h.subs.forEach((s, k) => send(pack(0x82, [0, k + 1, ...str(s), 0])));
           clearInterval(ping);
-          ping = setInterval(() => { if (Date.now() - last > 45000) { try { ws.close(); } catch (e) { } return; } send(pack(0xc0, [])); }, 15000);
+          ping = setInterval(() => { if (Date.now() - last > 28000) { try { ws.close(); } catch (e) { } return; } send(pack(0xc0, [])); }, 15000);
           h.state(true);
         } else if (type === 3) { const tl = (b[0] << 8) | b[1]; h.message(dec.decode(b.slice(2, 2 + tl)), dec.decode(b.slice(2 + tl))); }
       }
@@ -53,8 +53,13 @@
     return {
       get up() { return up; },
       pub(topic, text, retain) { return up && send(pack(retain ? 0x31 : 0x30, [...str(topic), ...enc.encode(text)])); },
-      poke() { if (up && ws.readyState !== 1) { try { ws.close(); } catch (e) { } } },
-      stop() { dead = true; clearInterval(ping); clearTimeout(guard); try { ws.close(); } catch (e) { } }
+      /* called when a phone is unlocked: iPhones often keep a dead socket that still says it is open */
+      poke() {
+        if (up && ws.readyState === 1 && Date.now() - last < 8000) return;
+        const old = ws; old.onclose = old.onmessage = null; try { old.close(); } catch (e) { }
+        clearInterval(ping); clearTimeout(guard); clearTimeout(again); if (up) { up = false; h.state(false); } wait = 800; open();
+      },
+      stop() { dead = true; clearInterval(ping); clearTimeout(guard); clearTimeout(again); try { ws.close(); } catch (e) { } }
     };
   }
 
@@ -123,6 +128,7 @@
     const t = setInterval(() => { if (c.up) { fail = 0; return; } if (++fail >= 4) { fail = 0; c.stop(); cur = 1 - cur; start(); } }, 1500);
     start();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) c.poke(); });
+    addEventListener('online', () => c.poke()); addEventListener('pageshow', (e) => { if (e.persisted) c.poke(); });
     return { send(o) { return c.pub(top + 'p/' + id, JSON.stringify(o), false); }, get up() { return c.up; }, stop() { clearInterval(t); c.stop(); } };
   }
 

@@ -106,7 +106,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px soli
 @media (orientation:landscape) and (max-height:560px){
   .scr.who{flex-direction:row}.who .sides{height:auto;width:46%}.who .read{padding-top:16px}.read .txt{font-size:24px}
   .sure{flex-direction:column}.sure button{min-height:52px;flex-direction:row;gap:10px}
-  .scr.mid{padding:12px;gap:8px}.name{padding:8px 18px}.name b{font-size:44px}.up svg{width:20vh}.two:has(.big){flex-direction:row}
+  .scr.mid{padding:12px;gap:8px}.name{padding:8px 18px}.name b{font-size:44px}.up svg{width:20vh}.two.wide{flex-direction:row}
   .res{padding-bottom:52px}.res .big{font-size:64px}.res .big.hj{font-size:70px}.gain{font-size:76px}.tot{bottom:10px}.scr h1{font-size:28px}
   .wr{padding-top:18px;gap:10px}.wr textarea{min-height:64px}.wr .open{font-size:24px}.wr .q{font-size:20px}.card{width:auto;height:62vh}
 }

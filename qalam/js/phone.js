@@ -87,7 +87,7 @@
   }
 
   function choose(title, opts, cls) { // opts: [value, html, disabledNote]
-    V(`<h1>${title}</h1><div class="two" style="${cls === 'big' ? 'flex:1' : ''}">${opts.map((o) => `<button class="opt ${cls || 'mz'}" data-v="${o[0]}" aria-pressed="false"${o[2] ? ' disabled' : ''}><i></i><span>${o[1]}${o[2] ? `<small>${o[2]}</small>` : ''}</span></button>`).join('')}</div>`, 'ls');
+    V(`<h1>${title}</h1><div class="two${cls === 'big' ? ' wide' : ''}" style="${cls === 'big' ? 'flex:1' : ''}">${opts.map((o) => `<button class="opt ${cls || 'mz'}" data-v="${o[0]}" aria-pressed="false"${o[2] ? ' disabled' : ''}><i></i><span>${o[1]}${o[2] ? `<small>${o[2]}</small>` : ''}</span></button>`).join('')}</div>`, 'ls');
     const paint = () => $$('.opt').forEach((b) => b.setAttribute('aria-pressed', mem.ans[S.key] === b.dataset.v));
     $$('.opt').forEach((b) => { b.onclick = () => { if (!time()) return; buzz(12); answer(b.dataset.v); paint(); }; }); paint();
   }
